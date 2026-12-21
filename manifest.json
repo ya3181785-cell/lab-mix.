@@ -1,7 +1,9 @@
 {
+  "id": "./",
   "name": "Lab Mix",
   "short_name": "Lab Mix",
   "description": "تطبيق Lab Mix التفاعلي للأنشطة والتجارب.",
+  "categories": ["education", "utilities"],
   "orientation": "portrait",
   "start_url": "./",
   "scope": "./",
@@ -16,14 +18,9 @@
     },
     {
       "src": "./1024.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./1024.png",
-      "sizes": "1024x1024",
-      "type": "image/png"
     }
   ]
 }
