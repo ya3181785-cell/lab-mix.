@@ -1,6 +1,8 @@
 {
   "name": "Lab Mix",
   "short_name": "Lab Mix",
+  "description": "تطبيق Lab Mix التفاعلي للأنشطة والتجارب.",
+  "orientation": "portrait",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
