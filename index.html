@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لاب ميكس | Lab Mix — فيزياء، كيمياء، أحياء</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
+            <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(35 16 16)" stroke="#34d399" stroke-width="1.8"/>
+            <circle cx="16" cy="16" r="2.8" fill="#7dd3fc"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>لاب ميكس</span>
+            <span class="code-tag">Lab Mix</span>
+          </div>
+          <div class="dev-pill">تطوير الدكتور 😎</div>
+          <p class="brand-sub">مختبر الأسئلة والاختبارات — الفيزياء والكيمياء والأحياء فقط</p>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-box">
+          <span class="val" id="statMatched">0</span>
+          <span class="lbl">أسئلة الامتحان</span>
+        </div>
+        <div class="metric-box ok">
+          <span class="val" id="statCorrect">0</span>
+          <span class="lbl">إجابات صحيحة</span>
+        </div>
+        <div class="metric-box err">
+          <span class="val" id="statWrong">0</span>
+          <span class="lbl">إجابات خاطئة</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="sectionsView" class="view-panel active" aria-label="واجهة الأقسام واختيار الامتحان">
+      <div class="lab-card">
+        <div class="card-head">
+          <h2>إعداد الامتحان واختيار الدرس</h2>
+          <label class="toggle-chip active" id="soundToggleChip">
+            <input type="checkbox" id="soundEnabledCheckbox" checked />
+            <span>تفعيل الأصوات عند الإجابة</span>
+          </label>
+        </div>
+
+        <div class="filters-grid">
+          <div class="control-group">
+            <label for="subjectSelect">1. المادة العلمية</label>
+            <select id="subjectSelect"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="topicSelect">2. الدرس</label>
+            <select id="topicSelect"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="levelSelect">3. مستوى الصعوبة</label>
+            <select id="levelSelect">
+              <option value="الكل">كل المستويات</option>
+              <option value="easy">سهل</option>
+              <option value="medium">متوسط</option>
+              <option value="hard">امتحاني متقدم</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="typeSelect">4. نوع الأسئلة</label>
+            <select id="typeSelect">
+              <option value="الكل">كل الأنواع</option>
+              <option value="mcq">اختيار من متعدد</option>
+              <option value="essay">مقالي / علّل / بيّن</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-actions-bar">
+          <div class="row-group">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-box"
+              style="max-width: 270px;"
+              placeholder="ابحث بكلمة مفتاحية في الأسئلة..."
+            />
+            <label class="toggle-chip" id="diagramToggleChip">
+              <input type="checkbox" id="diagramOnlyCheckbox" />
+              <span>مسائل رسومية فقط</span>
+            </label>
+          </div>
+
+          <div class="row-group">
+            <button type="button" class="btn btn-muted" id="resetBtn">إعادة ضبط</button>
+            <button type="button" class="btn btn-emerald" id="startExamBtn">بدء الامتحان الآن ←</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="card-head">
+          <h2>المواد العلمية المتاحة</h2>
+          <span id="syllabusSummaryText" style="font-size: 0.88rem; color: var(--text-secondary);"></span>
+        </div>
+        <div class="subjects-grid" id="subjectsCardsGrid"></div>
+      </div>
+    </section>
+
+    <section id="examView" class="view-panel" aria-label="واجهة الأسئلة والامتحان">
+      <div class="exam-header-bar">
+        <div>
+          <h1 id="activeExamTitle">الامتحان</h1>
+          <p id="activeExamSubtitle">جاري تجهيز الأسئلة...</p>
+        </div>
+
+        <div class="row-group">
+          <button type="button" class="btn btn-cyan" id="shuffleExamBtn">خلط الأسئلة</button>
+          <button type="button" class="btn btn-muted" id="backToSectionsBtn">→ تغيير القسم / الامتحان</button>
+        </div>
+      </div>
+
+      <main class="questions-stack" id="questionsContainer"></main>
+
+      <nav class="pager-bar" id="paginationBar" aria-label="التنقل بين صفحات الأسئلة">
+        <div class="pager-status" id="pageInfo">صفحة 1 من 1</div>
+        <div class="row-group">
+          <button type="button" class="btn btn-muted" id="prevPageBtn">السابقة</button>
+          <button type="button" class="btn btn-cyan" id="nextPageBtn">التالية</button>
+        </div>
+      </nav>
+    </section>
+  </div>
+
+  <script src="bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

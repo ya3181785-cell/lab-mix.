@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لاب ميكس | Lab Mix — جاري التحميل</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Cairo", sans-serif;
+      color: #f1f5f9;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.16), transparent 42%),
+        linear-gradient(180deg, #060d18 0%, #0b1627 100%);
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 26px;
+      background: rgba(13, 25, 43, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .atom-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      animation: spinOrbit 4.5s linear infinite;
+    }
+
+    .orbit.two {
+      border-color: rgba(16, 185, 129, 0.6);
+      animation-direction: reverse;
+      animation-duration: 6s;
+      transform: rotate(55deg);
+    }
+
+    .core {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.75);
+    }
+
+    @keyframes spinOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    .title {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+
+    .title span {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.95rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-inline-start: 6px;
+    }
+
+    .dev-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .desc {
+      margin-top: 12px;
+      color: #94a3b8;
+      font-size: 0.94rem;
+    }
+
+    .bar-track {
+      margin-top: 22px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .enter-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 14px;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #041522;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <main class="splash-card">
+    <div class="atom-wrap" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="core"></div>
+    </div>
+    <h1 class="title">لاب ميكس <span>Lab Mix</span></h1>
+    <div class="dev-badge">تطوير الدكتور 😎</div>
+    <p class="desc">مختبر الأسئلة والاختبارات — فيزياء • كيمياء • أحياء</p>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <button type="button" class="enter-btn" id="enterAppBtn">دخول التطبيق الآن ←</button>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    const barFill = document.getElementById("barFill");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    let progress = 15;
+    barFill.style.width = progress + "%";
+
+    const timer = setInterval(() => {
+      progress = Math.min(100, progress + 28);
+      barFill.style.width = progress + "%";
+      if (progress >= 100) {
+        clearInterval(timer);
+        setTimeout(() => {
+          window.location.href = "./index.html";
+        }, 280);
+      }
+    }, 240);
+
+    enterAppBtn.addEventListener("click", () => {
+      clearInterval(timer);
+      window.location.href = "./index.html";
+    });
+  </script>
+</body>
+</html>
