@@ -10,8 +10,160 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .lab-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 20%, #0f172a 0%, #050811 78%);
+      color: #f8fafc;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .lab-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lab-splash__halo {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.28), rgba(52, 211, 153, 0.08) 65%, transparent 75%);
+      animation: labHaloPulse 2.2s ease-in-out infinite;
+    }
+
+    .lab-splash__panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 28px 34px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: labPanelEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lab-splash__logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .lab-splash__title {
+      margin: 2px 0 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .lab-splash__sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .lab-splash__bar {
+      width: 145px;
+      height: 4px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .lab-splash__bar span {
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #34d399);
+      animation: labBarMove 1.15s ease-in-out infinite;
+    }
+
+    .visual-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .visual-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .visual-tile svg {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+    }
+
+    .visual-tile__title {
+      margin: 0 0 2px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .visual-tile__desc {
+      margin: 0;
+      font-size: 0.82rem;
+      opacity: 0.82;
+    }
+
+    @keyframes labPanelEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes labHaloPulse {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes labBarMove {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+  </style>
 </head>
 <body>
+  <div id="labSplash" class="lab-splash" aria-hidden="true">
+    <div class="lab-splash__halo"></div>
+    <div class="lab-splash__panel">
+      <img src="./1024.png" alt="شعار لاب ميكس" class="lab-splash__logo" />
+      <div class="lab-splash__title">Lab Mix</div>
+      <p class="lab-splash__sub">فيزياء • كيمياء • أحياء</p>
+      <div class="lab-splash__bar"><span></span></div>
+    </div>
+  </div>
+
   <div class="lab-shell">
     <header class="topbar">
       <div class="brand">
@@ -49,6 +201,44 @@
     </header>
 
     <section id="sectionsView" class="view-panel active" aria-label="واجهة الأقسام واختيار الامتحان">
+      <div class="visual-showcase-grid" aria-label="رموز المواد العلمية">
+        <div class="visual-tile">
+          <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="رسم الفيزياء">
+            <circle cx="32" cy="32" r="22" stroke="#38bdf8" stroke-width="2.2" />
+            <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(35 32 32)" stroke="#7dd3fc" stroke-width="1.8" />
+            <circle cx="32" cy="32" r="4.5" fill="#38bdf8" />
+          </svg>
+          <div>
+            <p class="visual-tile__title">الفيزياء</p>
+            <p class="visual-tile__desc">حركة، طاقة، وموجات</p>
+          </div>
+        </div>
+
+        <div class="visual-tile">
+          <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="رسم الكيمياء">
+            <path d="M25 14H39M28 14V25L17 45C15.8 47.2 17.4 50 20 50H44C46.6 50 48.2 47.2 47 45L36 25V14" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 39H42" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" />
+            <circle cx="29" cy="44" r="2.2" fill="#34d399" />
+            <circle cx="36" cy="43" r="1.6" fill="#6ee7b7" />
+          </svg>
+          <div>
+            <p class="visual-tile__title">الكيمياء</p>
+            <p class="visual-tile__desc">تفاعلات، عناصر، ومحاليل</p>
+          </div>
+        </div>
+
+        <div class="visual-tile">
+          <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="رسم الأحياء">
+            <path d="M22 14C34 22 34 42 22 50M42 14C30 22 30 42 42 50" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M24 22H40M21 32H43M24 42H40" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <div>
+            <p class="visual-tile__title">الأحياء</p>
+            <p class="visual-tile__desc">خلايا، أنظمة حيوية، ووراثة</p>
+          </div>
+        </div>
+      </div>
+
       <div class="lab-card">
         <div class="card-head">
           <h2>إعداد الامتحان واختيار الدرس</h2>
@@ -145,6 +335,15 @@
     </section>
   </div>
 
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("labSplash");
+      if (!splash) return;
+      setTimeout(() => {
+        splash.classList.add("is-hidden");
+      }, 1200);
+    });
+  </script>
   <script src="bank.js"></script>
   <script src="app.js"></script>
 </body>
